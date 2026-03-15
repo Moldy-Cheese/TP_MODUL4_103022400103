@@ -23,6 +23,49 @@ class KodePos
     }
 }
 
+class DoorMachine
+{
+    enum State
+    {
+        Terkunci,
+        Terbuka
+    }
+
+    private State currentState;
+
+    public DoorMachine()
+    {
+        currentState = State.Terkunci;
+        Console.WriteLine("Pintu terkunci");
+    }
+
+    public void BukaPintu()
+    {
+        if (currentState == State.Terkunci)
+        {
+            currentState = State.Terbuka;
+            Console.WriteLine("Pintu tidak terkunci");
+        }
+        else
+        {
+            Console.WriteLine("Pintu sudah terbuka");
+        }
+    }
+
+    public void KunciPintu()
+    {
+        if (currentState == State.Terbuka)
+        {
+            currentState = State.Terkunci;
+            Console.WriteLine("Pintu terkunci");
+        }
+        else
+        {
+            Console.WriteLine("Pintu sudah terkunci");
+        }
+    }
+}
+
 class Program
 {
     static void Main(string[] args)
@@ -32,5 +75,15 @@ class Program
         Console.WriteLine("Kode Pos Batununggal: " + kp.getKodePos("Batununggal"));
         Console.WriteLine("Kode Pos Kujangsari: " + kp.getKodePos("Kujangsari"));
 
+
+        // Pintu
+        Console.WriteLine("Program Pintu");
+
+        DoorMachine pintu = new DoorMachine();
+
+        pintu.KunciPintu();
+        pintu.BukaPintu();
+        pintu.BukaPintu();
+        pintu.KunciPintu();
     }
 }
